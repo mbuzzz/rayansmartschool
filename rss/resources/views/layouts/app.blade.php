@@ -64,28 +64,18 @@
             </flux:dropdown>
         </flux:sidebar>
 
-        <flux:header class="block! bg-white lg:bg-zinc-50 dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-700">
-            <flux:navbar class="lg:hidden w-full">
-                <flux:sidebar.toggle class="lg:hidden" icon="bars-2" inset="left" />
-                <flux:spacer />
-                <flux:dropdown position="top" align="start">
-                    <flux:profile />
-                    <flux:menu>
-                        <form method="POST" action="{{ route('logout') }}" class="w-full">
-                            @csrf
-                            <flux:menu.item icon="arrow-right-start-on-rectangle" as="button" type="submit" class="w-full">Keluar</flux:menu.item>
-                        </form>
-                    </flux:menu>
-                </flux:dropdown>
-            </flux:navbar>
-
-            <flux:navbar scrollable>
-                <flux:navbar.item href="{{ route('dashboard') }}" :current="request()->routeIs('dashboard')">Dashboard</flux:navbar.item>
-                <flux:navbar.item href="{{ route('departments.index') }}" :current="request()->routeIs('departments.*')">Departemen</flux:navbar.item>
-                @role('Admin|Super Admin')
-                <flux:navbar.item href="{{ route('settings.index') }}" :current="request()->routeIs('settings.*')">Pengaturan</flux:navbar.item>
-                @endrole
-            </flux:navbar>
+        <flux:header class="lg:hidden bg-white dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-700">
+            <flux:sidebar.toggle class="lg:hidden" icon="bars-2" inset="left" />
+            <flux:spacer />
+            <flux:dropdown position="top" align="start">
+                <flux:profile avatar="{{ auth()->user()->avatar ?? '' }}" name="{{ auth()->user()->name ?? 'User' }}" />
+                <flux:menu>
+                    <form method="POST" action="{{ route('logout') }}" class="w-full">
+                        @csrf
+                        <flux:menu.item icon="arrow-right-start-on-rectangle" as="button" type="submit" class="w-full">Keluar</flux:menu.item>
+                    </form>
+                </flux:menu>
+            </flux:dropdown>
         </flux:header>
 
         <flux:main>
